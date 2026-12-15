@@ -2,38 +2,38 @@
 
 # ReDate
 
-**Utilitaire macOS** pour corriger les dates de fichiers — localement, sans compte et sans réseau.
+**macOS utility** to fix file dates — locally, with no account and no network.
 
-ReDate modifie la **date de création** et la **date de modification** visibles dans le Finder. Sur demande, elle peut aussi harmoniser les **dates internes** des formats compatibles (EXIF, XMP, QuickTime). Tout le traitement reste sur votre Mac : aucune télémétrie, aucun envoi de métadonnées.
+ReDate changes the **creation date** and **modification date** shown in the Finder. On request, it can also align **embedded dates** in supported formats (EXIF, XMP, QuickTime). All processing stays on your Mac: no telemetry, no metadata upload.
 
 | | |
 |---|---|
 | **Version** | 1.0.0 |
-| **Plateforme** | macOS 14+ · Apple Silicon (arm64) |
-| **Interface** | SwiftUI, français · Liquid Glass sur macOS 26, repli système sur 14–15 |
-| **Moteur** | ExifTool 13.68 embarqué (`/usr/bin/perl`) |
+| **Platform** | macOS 14+ · Apple Silicon (arm64) |
+| **UI** | SwiftUI, French · Liquid Glass on macOS 26, system fallback on 14–15 |
+| **Engine** | Bundled ExifTool 13.68 (`/usr/bin/perl`) |
 
 ---
 
-## À quoi ça sert
+## What it does
 
-Quand des photos ou vidéos affichent une mauvaise date dans le Finder (import, copie, fuseau, appareil), ReDate permet de :
+When photos or videos show the wrong date in the Finder (import, copy, time zone, camera), ReDate lets you:
 
-1. **Corriger les dates Finder** — création, modification, ou les deux
-2. **Optionnellement aligner les métadonnées internes** — pour que les lecteurs photo / vidéo voient la même date
-3. **Garder une trace** — sauvegarde des originaux avant écriture interne, restauration des dates Finder pendant la session
+1. **Fix Finder dates** — creation, modification, or both
+2. **Optionally align embedded metadata** — so photo / video apps see the same date
+3. **Keep a safety net** — backups of originals before embedded writes, Finder date restore during the session
 
 ---
 
-## Installation depuis les sources
+## Build from source
 
-**Prérequis :** macOS 14 ou plus, Mac Apple Silicon, Xcode.
+**Requirements:** macOS 14 or later, Apple Silicon Mac, Xcode.
 
-1. Cloner ce dépôt
-2. Ouvrir `ReDate.xcodeproj` dans Xcode
-3. Schéma **ReDate** · configuration **Debug** · lancer avec ⌘R
+1. Clone this repository
+2. Open `ReDate.xcodeproj` in Xcode
+3. Scheme **ReDate** · **Debug** configuration · run with ⌘R
 
-Le projet peut être régénéré depuis `project.yml` avec [XcodeGen](https://github.com/yonaskolb/XcodeGen) si vous changez l’organisation des sources.
+The project can be regenerated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) if you change the source layout.
 
 ### Tests
 
@@ -44,100 +44,100 @@ xcodebuild -project ReDate.xcodeproj -scheme ReDate -configuration Debug \
 
 ---
 
-## Utilisation
+## How to use
 
-1. **Sélectionner** — déposez des fichiers ou un dossier, ou utilisez **Choisir des fichiers…** (⌘O) / **Choisir un dossier…** (⇧⌘O). Rien n’est écrit à cette étape.
-2. **Vérifier** — chaque fichier affiche son type, ses dates actuelles et sa compatibilité interne. Vous pouvez retirer des éléments ou vider la liste.
-3. **Choisir les dates** — cochez création et/ou modification ; une seule date commune ou deux dates distinctes ; **Maintenant** fige l’heure courante. Le fuseau est affiché.
-4. **Dates internes (facultatif)** — cochez **Harmoniser également les dates internes**. L’aperçu indique les formats traités, ceux limités au Finder, et les champs ignorés. **Conserver une copie des originaux** est coché par défaut.
-5. **Enregistrer** — suivez la progression (arrêt possible), puis le résultat fichier par fichier : afficher dans le Finder, ouvrir les sauvegardes, copier le résumé, restaurer les dates Finder seules, ou terminer.
+1. **Select** — drop files or a folder, or use **Choisir des fichiers…** (⌘O) / **Choisir un dossier…** (⇧⌘O). Nothing is written at this step.
+2. **Review** — each file shows its type, current dates, and embedded compatibility. You can remove items or clear the list.
+3. **Choose dates** — enable creation and/or modification; one shared date or two distinct dates; **Maintenant** freezes the current time. The time zone is shown.
+4. **Embedded dates (optional)** — enable **Harmoniser également les dates internes**. The preview lists formats that will be updated, Finder-only files, and ignored fields. **Conserver une copie des originaux** is on by default.
+5. **Save** — watch progress (you can stop), then per-file results: show in Finder, open backups, copy the summary, restore Finder dates only, or finish.
 
-**Annuler** (ou Échap) avant l’enregistrement ne modifie rien.
+**Annuler** (or Escape) before saving leaves files untouched.
 
 ---
 
-## Formats pris en charge
+## Supported formats
 
-| Formats | Dates Finder | Dates internes |
+| Formats | Finder dates | Embedded dates |
 |---|---|---|
-| JPEG, JPG, TIFF, TIF | Oui | EXIF et XMP (création des champs EXIF standard s’ils manquent) |
-| PNG | Oui | EXIF/XMP existants et `PNG:ModifyDate` si présent |
-| HEIC, HEIF, WebP | Oui | EXIF/XMP existants |
-| MP4, MOV, M4V | Oui | QuickTime (pistes / médias en UTC), plus Keys/XMP s’ils existent |
-| GIF | Oui | XMP existant uniquement ; sinon Finder seul |
-| RAW (DNG, CR2, CR3, NEF, ARW…) | Oui | Finder uniquement |
-| AVI, MKV, WebM | Oui | Finder uniquement |
-| Autres fichiers locaux réguliers | Oui, si le volume le permet | Finder uniquement |
+| JPEG, JPG, TIFF, TIF | Yes | EXIF and XMP (standard EXIF fields created if missing) |
+| PNG | Yes | Existing EXIF/XMP and `PNG:ModifyDate` if present |
+| HEIC, HEIF, WebP | Yes | Existing EXIF/XMP |
+| MP4, MOV, M4V | Yes | QuickTime (tracks / media in UTC), plus Keys/XMP when present |
+| GIF | Yes | Existing XMP only; otherwise Finder only |
+| RAW (DNG, CR2, CR3, NEF, ARW…) | Yes | Finder only |
+| AVI, MKV, WebM | Yes | Finder only |
+| Other regular local files | Yes, if the volume allows | Finder only |
 
-**Écriture interne exclue** (Finder seul possible) : provenance signée C2PA/JUMBF, contenu qui ne correspond pas à l’extension.
+**Embedded write skipped** (Finder only): signed C2PA/JUMBF provenance, content that does not match the extension.
 
-**Refusés avec explication :** liens symboliques, alias, liens physiques multiples, paquets (`.app`, photothèques…), fichiers spéciaux, volumes réseau, placeholders iCloud non téléchargés, éléments hors volume lors d’un parcours de dossier.
+**Rejected with an explanation:** symbolic links, aliases, hard links, packages (`.app`, photo libraries…), special files, network volumes, undownloaded iCloud placeholders, and off-volume items when scanning a folder.
 
-Limite d’un lot : **1 000 fichiers**.
+Batch limit: **1,000 files**.
 
 ---
 
-## Sauvegardes et restauration
+## Backups and restore
 
-### Sauvegarde persistante
+### Persistent backup
 
-Activée par défaut pour les écritures internes. Dossier typique :
+On by default for embedded writes. Typical folder:
 
-`~/Documents/ReDate Sauvegardes/ReDate-AAAAMMJJ-HHmmss-<id>/`
+`~/Documents/ReDate Sauvegardes/ReDate-YYYYMMDD-HHmmss-<id>/`
 
-Chaque original est copié (vérification SHA-256). Un `manifeste.json` conserve nom, chemins, dates Finder d’origine, empreinte et état. Un autre dossier peut être choisi via **Modifier…**.
+Each original is copied (SHA-256 verified). A `manifeste.json` stores name, paths, original Finder dates, digest, and status. Another folder can be chosen via **Modifier…**.
 
-### Copie de secours temporaire
+### Temporary rescue copy
 
-Toujours créée pendant une écriture interne, même sans sauvegarde persistante :
+Always created during an embedded write, even without a persistent backup:
 
 `~/Library/Application Support/ReDate/Secours/<id>/`
 
-Elle est retirée après vérification finale.
+Removed after final verification.
 
-### Restauration
+### Restore
 
-- **Finder seul, pendant la session** — bouton **Restaurer les dates** sur l’écran de résultat (vérifié ; refusé si le fichier a changé).
-- **Dates internes** — récupérer l’original via le dossier de sauvegarde et `manifeste.json`, puis le remettre à la place.
-- **Interruption** — au prochain lancement, ReDate signale l’opération inachevée et les copies de secours ; aucune restauration automatique.
+- **Finder only, during the session** — **Restaurer les dates** on the result screen (verified; refused if the file changed).
+- **Embedded dates** — recover the original from the backup folder and `manifeste.json`, then put it back in place.
+- **Interrupted run** — on next launch, ReDate reports the unfinished operation and rescue copies; nothing is restored automatically.
 
-Une opération **Finder seule** ne copie jamais le fichier.
-
----
-
-## Limites
-
-- Testé en réel sur **macOS 26.1** (Apple Silicon). macOS 14 et 15 sont supportés par le code (repli d’interface inclus) mais non validés sur machine.
-- Les dates internes exigent `/usr/bin/perl`. S’il est absent, l’option interne est bloquée ; le mode Finder reste disponible.
-- Tolérance de vérification : 1 s, ou 2 s sur FAT/exFAT. Une date impossible pour le volume échoue explicitement.
-- Écriture interne : espace libre d’au moins **2 × taille du fichier + 16 Mo** (plus si la copie de secours est sur le même volume).
-- L’écriture interne change l’empreinte globale, l’inode et le ctime — normal. Pixels et flux audio/vidéo sont vérifiés identiques.
-- Ce n’est pas un outil de preuve de provenance : date d’accès, ctime et métadonnées propriétaires hors périmètre ne sont pas modifiés.
+A **Finder-only** operation never copies the file.
 
 ---
 
-## Structure du projet
+## Limitations
+
+- Really tested on **macOS 26.1** (Apple Silicon). macOS 14 and 15 are supported in code (including UI fallback) but not validated on device.
+- Embedded dates require `/usr/bin/perl`. If it is missing, the embedded option is blocked; Finder mode still works.
+- Verification tolerance: 1 s, or 2 s on FAT/exFAT. A date the volume cannot represent fails explicitly.
+- Embedded write needs free space of at least **2 × file size + 16 MB** (more if the rescue copy is on the same volume).
+- Embedded write changes the overall digest, inode, and ctime — expected. Pixels and audio/video streams are verified identical.
+- Not a provenance / evidence tool: access time, ctime, and out-of-scope proprietary metadata are not modified.
+
+---
+
+## Project layout
 
 ```
-ReDate/           Application SwiftUI (modèles, services, vues)
-ReDateTests/      Tests unitaires et fixtures
-ReDateUITests/    Tests d’interface
-ReDate.xcodeproj  Projet Xcode
-project.yml       Définition XcodeGen (facultatif)
+ReDate/           SwiftUI app (models, services, views)
+ReDateTests/      Unit tests and fixtures
+ReDateUITests/    UI tests
+ReDate.xcodeproj  Xcode project
+project.yml       XcodeGen definition (optional)
 ```
 
 ---
 
-## Licences tierces
+## Third-party licenses
 
-ExifTool est embarqué sous les termes Perl (Artistic / GPL). Détails : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+ExifTool is bundled under the Perl terms (Artistic / GPL). Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
-## Auteur
+## Author
 
 **Rajohnson Mihajaniaina**
 
-ReDate 1.0.0 — © 2026 Rajohnson Mihajaniaina. Tous droits réservés.
+ReDate 1.0.0 — © 2026 Rajohnson Mihajaniaina. All rights reserved.
 
 </div>
