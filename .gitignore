@@ -1,0 +1,27 @@
+# Build & distribution
+build/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Test artefacts
+TestResults/
+
+# Internal docs & tooling
+SUIVI.md
+RAPPORT_FINAL.md
+ReDate_Cahier_des_charges_V1.md
+go.md
+d_id.md
+glass.md
+graphify-out/
+.graphifyignore
+scripts/
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

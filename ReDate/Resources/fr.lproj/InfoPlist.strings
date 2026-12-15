@@ -1,0 +1,3 @@
+/* Textes Info.plist (français) */
+"CFBundleDisplayName" = "ReDate";
+"NSHumanReadableCopyright" = "ReDate 1.0 — utilitaire local de correction des dates de fichiers.";

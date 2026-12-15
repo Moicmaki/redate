@@ -1,0 +1,110 @@
+name: ReDate
+options:
+  bundleIdPrefix: com.rajohnsonmihajaniaina
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "5.0"
+    ARCHS: arm64
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    COMPILER_INDEX_STORE_ENABLE: NO
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    Release:
+      ENABLE_HARDENED_RUNTIME: YES
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+targets:
+  ReDate:
+    type: application
+    platform: macOS
+    sources:
+      - path: ReDate
+        excludes:
+          - "Resources/ExifTool"
+          - "Resources/AppIcon.icon"
+          - "Resources/AppIcon.icon/**"
+          - "Info.plist"
+      - path: ReDate/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+      - path: ReDate/Resources/ExifTool
+        type: folder
+        buildPhase: resources
+    info:
+      path: ReDate/Info.plist
+      properties:
+        CFBundleName: ReDate
+        CFBundleDisplayName: ReDate
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "ReDate 1.0 — utilitaire local de correction des dates de fichiers."
+        NSDocumentsFolderUsageDescription: "ReDate modifie les dates des fichiers que vous sélectionnez dans Documents et y enregistre les sauvegardes demandées."
+        NSDesktopFolderUsageDescription: "ReDate modifie les dates des fichiers que vous sélectionnez sur le Bureau."
+        NSDownloadsFolderUsageDescription: "ReDate modifie les dates des fichiers que vous sélectionnez dans Téléchargements."
+        NSRemovableVolumesUsageDescription: "ReDate modifie les dates des fichiers que vous sélectionnez sur un volume externe."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rajohnsonmihajaniaina.redate
+        PRODUCT_NAME: ReDate
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ReDate/Info.plist
+  ReDateTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: ReDateTests
+        excludes: ["Fixtures"]
+      - path: ReDateTests/Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: ReDate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rajohnsonmihajaniaina.redate.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/ReDate.app/Contents/MacOS/ReDate
+        BUNDLE_LOADER: $(TEST_HOST)
+  ReDateUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [ReDateUITests]
+    dependencies:
+      - target: ReDate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rajohnsonmihajaniaina.redate.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ReDate
+schemes:
+  ReDate:
+    build:
+      targets:
+        ReDate: all
+        ReDateTests: [test]
+        ReDateUITests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: ReDateTests
+        - name: ReDateUITests
+    archive:
+      config: Release
